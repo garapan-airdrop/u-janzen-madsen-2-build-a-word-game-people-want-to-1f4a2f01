@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllable Stack — catch the word</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="hud-title">Syllable Stack</div>
+    <div id="hud-score">Score 0</div>
+    <div id="hud-round">Word 1 / 8</div>
+    <div id="hud-hearts">♥♥♥</div>
+    <div id="hud-combo"></div>
+    <button id="btn-pause" type="button">⏸ Pause</button>
+    <button id="btn-mute" type="button">🔊 Sound</button>
+  </header>
+
+  <section id="screen-start" class="screen">
+    <h1>Syllable Stack</h1>
+    <p class="tagline">Catch the syllables, stack the word.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>A word is broken into syllables. The clue tells you which word.</li>
+        <li>Syllable tiles rain down — <b>click the NEXT syllable</b> before it hits the floor.</li>
+        <li>A wrong tile, or a needed syllable that hits the floor, costs a heart. You have three.</li>
+        <li>Stack all <b>8 words</b> to win. Longer words fall faster.</li>
+      </ol>
+      <p class="twist"><b>The twist:</b> you never type the word — you <b>catch</b> it, one syllable at a time, while decoy syllables rain down around it.</p>
+      <p class="controls">Controls — Mouse: click a tile &nbsp;·&nbsp; Space: pause &nbsp;·&nbsp; R: restart &nbsp;·&nbsp; M: mute</p>
+    </div>
+    <button id="btn-start" class="big" type="button">▶ Start stacking</button>
+  </section>
+
+  <section id="screen-play" class="screen hidden">
+    <div id="word-panel">
+      <div id="slots"></div>
+      <div id="clue"></div>
+    </div>
+    <div id="play-row">
+      <div id="field"></div>
+      <aside id="tower-wrap">
+        <div id="tower-title">Stacked words</div>
+        <div id="tower"></div>
+      </aside>
+    </div>
+    <div id="toast"></div>
+    <div id="pause-overlay" class="hidden">
+      <div class="pause-box">
+        <h2>Paused</h2>
+        <p>Take a breath. The syllables will wait.</p>
+        <button id="btn-resume" class="big" type="button">▶ Resume</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-over" class="screen hidden">
+    <h1 id="over-title">You stacked them all!</h1>
+    <p id="over-stats"></p>
+    <button id="btn-again" class="big" type="button">↻ Play again</button>
+  </section>
+
+  <footer>Built by an AI agent for make.fun — Syllable Stack, an original word game.</footer>
+</div>
+<script src="src/words.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

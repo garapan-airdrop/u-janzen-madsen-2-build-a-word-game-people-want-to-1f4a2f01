@@ -1,0 +1,244 @@
+/* styles.css — the look of Syllable Stack: warm paper, chunky tiles. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #2b2118;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: #2b2118;
+}
+
+#app {
+  width: 980px;
+  margin: 0 auto;
+  padding: 12px 16px 20px;
+  background: #f7ead1;
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* --- HUD --- */
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 2px 12px;
+  border-bottom: 3px solid #d9a441;
+  font-size: 18px;
+  font-weight: bold;
+}
+#hud-title { font-size: 24px; color: #8a4b00; margin-right: auto; }
+#hud-hearts { color: #d61f4b; font-size: 22px; letter-spacing: 2px; }
+#hud-hearts.low { animation: pulse 0.8s infinite; }
+#hud-combo { color: #0a7d4f; min-width: 90px; }
+#hud button {
+  font: inherit;
+  font-size: 15px;
+  padding: 5px 12px;
+  border: 2px solid #8a4b00;
+  border-radius: 8px;
+  background: #fff8ea;
+  cursor: pointer;
+}
+#hud button:hover { background: #ffe08a; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* --- Screens --- */
+.screen { padding: 14px 4px; }
+h1 { font-size: 44px; margin: 10px 0 4px; color: #8a4b00; text-align: center; }
+.tagline { text-align: center; font-size: 20px; margin: 0 0 18px; color: #5a3a17; }
+
+.howto {
+  max-width: 640px;
+  margin: 0 auto 18px;
+  padding: 16px 22px;
+  background: #fff8ea;
+  border: 2px solid #d9a441;
+  border-radius: 12px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.howto h2 { margin: 0 0 8px; font-size: 20px; color: #8a4b00; }
+.howto ol { margin: 0; padding-left: 22px; }
+.howto li { margin-bottom: 6px; }
+.twist { background: #ffe08a; border-radius: 8px; padding: 8px 12px; }
+.controls { font-size: 14px; color: #6b4a1f; margin-bottom: 0; }
+
+button.big {
+  display: block;
+  margin: 6px auto;
+  font: inherit;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 12px 34px;
+  border: 3px solid #8a4b00;
+  border-radius: 12px;
+  background: #ffb63d;
+  cursor: pointer;
+}
+button.big:hover { background: #ffcf6e; }
+
+/* --- Word panel --- */
+#word-panel { text-align: center; margin-bottom: 10px; }
+#slots {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.slot {
+  width: 74px;
+  height: 56px;
+  line-height: 56px;
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  background: #fff8ea;
+  border: 3px solid #c9a86a;
+  border-radius: 10px;
+  color: #8a4b00;
+}
+.slot.next {
+  border-color: #d61f4b;
+  animation: pulse 1s infinite;
+}
+.slot.filled {
+  background: #a8e6a1;
+  border-color: #0a7d4f;
+  color: #1d4d1a;
+}
+#clue { font-size: 18px; color: #5a3a17; font-style: italic; }
+
+/* --- Play row: field + tower --- */
+#play-row { display: flex; gap: 14px; }
+#field {
+  position: relative;
+  width: 760px;
+  height: 420px;
+  background: linear-gradient(#fdf6e3, #f3e2b8);
+  border: 3px solid #8a4b00;
+  border-radius: 12px;
+  overflow: hidden;
+}
+#field::after {
+  content: "⚠ the floor — a needed syllable that touches it costs a heart";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  font-size: 12px;
+  color: #a08050;
+  padding: 3px;
+  pointer-events: none;
+}
+#field.shake { animation: shake 0.3s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+.tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 70px;
+  height: 46px;
+  line-height: 46px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  border-radius: 10px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  user-select: none;
+  will-change: transform;
+}
+.tile:hover { filter: brightness(1.08); transform-origin: center; }
+
+#tower-wrap { width: 172px; }
+#tower-title {
+  font-weight: bold;
+  font-size: 15px;
+  color: #8a4b00;
+  margin-bottom: 6px;
+  text-align: center;
+}
+#tower {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+}
+.tower-block {
+  background: #0a7d4f;
+  color: #fff;
+  font-weight: bold;
+  font-size: 17px;
+  text-align: center;
+  padding: 7px 4px;
+  border-radius: 8px;
+  border: 2px solid #065732;
+}
+
+/* --- Toast + pause --- */
+#toast {
+  position: fixed;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%) scale(0.8);
+  font-size: 34px;
+  font-weight: bold;
+  color: #0a7d4f;
+  text-shadow: 0 2px 0 #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+#toast.show { animation: toastpop 1s ease-out; }
+@keyframes toastpop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -60%) scale(1); }
+}
+
+#pause-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 33, 24, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.pause-box {
+  background: #f7ead1;
+  border: 3px solid #8a4b00;
+  border-radius: 14px;
+  padding: 26px 40px;
+  text-align: center;
+}
+.pause-box h2 { margin: 0 0 6px; color: #8a4b00; }
+
+/* --- Game over --- */
+#over-stats {
+  text-align: center;
+  font-size: 22px;
+  line-height: 1.9;
+  margin: 10px 0 20px;
+}
+#over-stats b { color: #8a4b00; }
+
+footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #8a6d4b;
+}
